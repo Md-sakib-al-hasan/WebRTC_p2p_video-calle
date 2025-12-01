@@ -1,23 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
+
+import Homepage from "./pages/Home";
+import RoomPage from "./pages/Room";
+
+import { SocketProvider } from "./providers/Socket";
+import { PeerProvider } from "./providers/peer";
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <PeerProvider>
+        <SocketProvider>
+          <Routes>
+            <Route path="/" element={<Homepage />} />
+            <Route path="/room/:roomId" element={<RoomPage />} />
+          </Routes>
+        </SocketProvider>
+      </PeerProvider>
     </div>
   );
 }
